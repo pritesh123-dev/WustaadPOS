@@ -2,3 +2,7 @@ node_modules
 dist
 .env
 .env.local
+
+# Backups contain customer data, never commit them
+wustaad-backup-*
+restore-*.sql

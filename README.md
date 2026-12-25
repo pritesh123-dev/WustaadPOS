@@ -90,13 +90,17 @@ Then fill in **Admin → Settings**: shop name, address, GSTIN, FSSAI, GST rate,
 - **Swiggy/Zomato orders are entered by hand.** Choose *Online → Swiggy/Zomato* so they show up in sales and on the kitchen board (they're kept off the customer token screen). Pulling orders in automatically needs an integration partner such as UrbanPiper, which is paid and needs their approval.
 - **The rewards page has no OTP.** Anyone who types a number sees its visit count and rewards, but never the name. Adding OTP needs an SMS provider (e.g. MSG91), which costs money per SMS.
 - **Customer privacy (DPDP Act):** tell customers you're saving their number for rewards. To remove someone on request, use **Admin → Customers → Delete**.
-- **Supabase free plan:** projects pause after 7 days with no activity, and there are no automatic backups. Use **Admin → Reports → Export CSV** regularly, or move to the Pro plan once the shop is running.
+- **Backups:** the Supabase free plan has no backups of its own. Set up the daily Google Drive backup in [`backup/README.md`](backup/README.md). It keeps the last 7 days and explains how to restore.
+- **Supabase free plan:** projects pause after 7 days with no activity. Un-pause in the Supabase dashboard; no data is lost.
 
 ## Project layout
 
 ```
 supabase/schema.sql      tables, security rules, and all billing logic (tokens, GST, rewards, reports)
 supabase/seed.sql        sample menu + reward rules
+supabase/backup.sql      backup export function (run once, for the Drive backup)
+backup/                  Google Apps Script for the daily Drive backup + setup guide
+scripts/backup-to-sql.mjs turns a Drive backup into SQL for restoring
 src/lib/realApi.js       every call to Supabase
 src/lib/mockApi.js       in-browser copy of the backend for `npm run demo`
 src/lib/offline.js       offline bill queue + sync
